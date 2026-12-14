@@ -1,34 +1,30 @@
-# Personal brand site
+# Mouetaz Ziani — Professional Portfolio
 
-A small, static portfolio site for achievements, skills, projects, and contact details. The site has no database, server-side code, public editor, or login form: visitors can read the published content, while edits are made by the repository owner.
+This repository contains the public-facing, static portfolio for Mouetaz Ziani. It is built with plain HTML, CSS and JavaScript, with no database, public editor, server-side application or external runtime dependencies.
 
-## Preview
+## Preview locally
 
-Open index.html in a browser, or publish it with a static hosting service after checking its current price and settings. The repository can stay private while the published portfolio is public. Anything placed on the live site should be treated as public.
+Open `index.html` directly in a browser, or serve this folder from VS Code with Live Server. The page does not need a build step.
 
-## Personalize
+## Current content
 
-Edit index.html:
+The portfolio reflects the supplied professional background: Design Development Engineer at AADS / Bassadone Automotive Group in Gibraltar; First-Class BEng in Design Engineering, specialising in Robotics and Mechatronics; engineering, product development and project delivery experience; and leadership and volunteering. The CAPM examination preparation course is identified as completed, while the CAPM certification examination is explicitly not yet completed or passed.
 
-1. Replace Your Name, [role], [city / region], and the introduction.
-2. Update the projects, experience, and skillGroups arrays near the bottom of the file.
-3. Set your contact email and replace placeholder project links with public URLs.
-4. Remove any section you do not need. Avoid publishing private client information or confidential work.
+Project case studies and contact links remain to be added when their details are confirmed and approved for public release. No project outcomes, dates, awards, email address or social profile have been invented.
 
-The page is dependency-free HTML, CSS, and JavaScript. Project filters and the mobile menu run in the visitor's browser.
+## Privacy and security boundary
 
-## Security basics
+This site is only the public portfolio. It does not implement the Personal OS, authentication, private records, financial management or a publishing dashboard. Do not add private career plans, personal reflections, financial data, confidential project records, restricted technical details, credentials or private documents to this repository or the published site.
 
-- Keep this source repository private; use a unique password and enable GitHub two-factor authentication or a passkey. Store recovery codes offline.
-- Do not commit passwords, API keys, private documents, or confidential client material. A private repository is still hosted by a third party and is not a secret vault.
-- Review repository collaborators and connected applications periodically. Only keep access you recognize and need.
-- Make content changes through your GitHub account. Review commits and use GitHub's history to recover from accidental edits.
-- A static site has no admin endpoint or write API for visitors to attack. If published, visitors can still copy public content, and the hosting account or your GitHub account can still be compromised; secure those accounts and keep a backup.
-- When choosing hosting, use HTTPS, enable deployment only from this repository, and keep deployment credentials scoped and short-lived where supported. We can select a no-cost host after checking its current limits.
+The portfolio source may remain in a private repository while the deployed website is public. Treat every deployed page and asset as public. Review employer and client permissions before publishing project details.
+
+A future Personal OS must be a separate authenticated application with server-side authorization and protected data storage. A hidden route, frontend-only login or local browser storage is not an access control. Publishing should use a separate sanitized public version of an item, require explicit approval, show what is public, and support withdrawal without deleting the private source record.
 
 ## Next steps
 
-1. Replace placeholders with your details and chosen visual direction.
-2. Review the content for accuracy and public disclosure.
-3. Choose hosting and connect the repository.
-4. Configure account security and deployment access, then verify the live site.
+1. Add accurate, sanitized project case studies and evidence.
+2. Add a professional email address and LinkedIn URL.
+3. Confirm the wording and dates for experience, leadership and volunteering.
+4. Decide on hosting only after checking current cost, privacy and access settings.
+5. Design and secure the Personal OS before storing sensitive information in it.
+
