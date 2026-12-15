@@ -1,15 +1,15 @@
 # M0 review — Foundations
 
-**Status:** Draft PR #1 is open and all hosted checks pass. M0 acceptance awaits owner review and the WSL2 walkthrough.
+**Status:** PR #1 is ready for final review; all hosted checks pass. The owner reports executing the WSL2 walkthrough. This session cannot inspect WSL logs or timing.
 
 ## Acceptance criteria and evidence
 
-| Criterion                                                   | Status       | Evidence                                                                                                                                                                                                                                                                                  |
-| ----------------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CI is green on the skeleton apps                            | Pass         | GitHub CI passed on draft PR #1 after excluding the pre-existing root `index.html` from formatting checks. Local Prettier, ESLint, TypeScript, Vitest and Wrangler dry-run checks also passed. The exact pnpm 12.29 install remains unverified in Linux/WSL.                              |
-| A planted fake secret is blocked locally and in CI          | Pass         | `scripts/check-canary.mjs` detected the synthetic canary locally; the hosted secret scan and canary step passed on PR #1. The staged-canary check also detected the fixture locally.                                                                                                      |
-| A fresh WSL2 machine reaches `pnpm dev` in under 30 minutes | Not verified | The first attempt used the guide's npm install with scripts disabled, so pnpm's native binary setup was skipped; commands were also run from `~`, not the repository root. The guide now uses pnpm's pinned standalone installer and checks the repository root. The owner must rerun it. |
-| The owner can follow the M0 explainer without help          | Not verified | The explainer has a project overview, folder map, M0 plan, step, timeline entry and glossary additions. Owner walkthrough has not happened.                                                                                                                                               |
+| Criterion                                                   | Status         | Evidence                                                                                                                                                                                                                                                     |
+| ----------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CI is green on the skeleton apps                            | Pass           | GitHub CI passed on draft PR #1 after excluding the pre-existing root `index.html` from formatting checks. Local Prettier, ESLint, TypeScript, Vitest and Wrangler dry-run checks also passed. The exact pnpm 12.29 install remains unverified in Linux/WSL. |
+| A planted fake secret is blocked locally and in CI          | Pass           | `scripts/check-canary.mjs` detected the synthetic canary locally; the hosted secret scan and canary step passed on PR #1. The staged-canary check also detected the fixture locally.                                                                         |
+| A fresh WSL2 machine reaches `pnpm dev` in under 30 minutes | Owner reported | The owner reports executing the corrected guide. This session cannot access WSL (`Wsl/E_ACCESSDENIED`), and no run output or elapsed time was provided for independent verification.                                                                         |
+| The owner can follow the M0 explainer without help          | Not verified   | The explainer has a project overview, folder map, M0 plan, step, timeline entry and glossary additions. Owner walkthrough has not happened.                                                                                                                  |
 
 ## Local checks run
 
@@ -33,7 +33,7 @@ were created.
 
 ## Known limitations
 
-- The connected public GitHub repository has draft PR #1 (`codex/m0-foundations` → `main`). Hosted checks pass, but the PR still needs owner review and merge. Branch protection remains unverified.
+- The connected public GitHub repository has PR #1 (`codex/m0-foundations` → `main`). Hosted checks pass; final review and merge remain. Branch protection remains unverified.
 - The implementation host is Windows. The owner reports WSL2 is installed, but the current session returns `Wsl/E_ACCESSDENIED`; the Linux walkthrough has not been tested. Node 24.22.2 was downloaded into ignored `work/` solely for local checks.
 - The WSL guide was corrected after the first owner attempt: pnpm 12's native setup was skipped by `--ignore-scripts`, and commands were run from the home directory. The updated guide still needs owner verification.
 - The first Linux `pnpm dev` attempt started all three Wrangler processes together. Their HTTP ports were distinct, but the default inspector port selection raced. The launcher now passes a unique inspector port to each Worker; this fix still needs verification in WSL.

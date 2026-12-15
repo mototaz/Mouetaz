@@ -35,13 +35,13 @@ First I set up one repository for the portfolio, dashboard, background scheduler
 
 - **What happened:** Your first attempt showed pnpm's native binary setup had been skipped. The guide installed pnpm with `--ignore-scripts`, which also disabled pnpm's required bootstrap step. The commands were run from `~`, outside the repository, so no `dev` or `check` scripts were available.
 - **What changed:** The guide now installs the pinned pnpm 12.29.0 native binary with pnpm's official standalone installer, keeps dependency install scripts disabled inside the project, and checks that `package.json` exists before starting commands.
-- **What remains:** Pull the updated branch and rerun the development guide from the repository root. This session cannot access WSL directly.
+- **What remains:** The owner reports that the updated guide has been executed. This session cannot access WSL directly to inspect the outcome or timing.
 
 ### Step 0.4: Fix simultaneous Worker startup (15 December 2026)
 
 - **What happened:** All three local Workers started, then Wrangler reported `Address already in use` for an unnamed socket. The workers had different web ports but were all trying to choose an inspector port at the same time.
 - **What changed:** `scripts/dev.mjs` now assigns inspector ports `9229`, `9230` and `9231` to the portfolio, dashboard and scheduler respectively. The `cf` CLI notice shown above the failure is only a migration warning.
-- **What remains:** Pull the updated branch and try `pnpm dev` again. The launcher fix still needs verification in WSL.
+- **What remains:** The owner reports running the updated guide. The outcome of `pnpm dev` and the elapsed setup time were not included in the message.
 
 ## What you have now
 

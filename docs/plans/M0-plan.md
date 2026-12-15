@@ -55,7 +55,7 @@ Draft PR #1 is open for owner review. The PR does not deploy the site or create 
 
 ## Open questions
 
-1. The owner reports that WSL2 is installed. The fresh-machine walkthrough is still pending because this session cannot access WSL (`Wsl/E_ACCESSDENIED`).
+1. The owner reports that WSL2 is installed and the development guide has been executed. This session cannot access WSL (`Wsl/E_ACCESSDENIED`) to independently inspect results or timing.
 2. The owner reports owning `mouetaz.com`; Cloudflare confirms the zone is active and DNSSEC is enabled. Registrar lock and auto-renew status are not verified. No website records or deployment exist yet.
 3. The public `mototaz/Mouetaz` repository exists. Draft PR #1 is open from `codex/m0-foundations`; GitHub CI, secret scan, infrastructure validation and Dependency Review pass.
 4. “All CI and security workflows” in M0 is broad, while deploy, backup, restore and uptime jobs depend on later apps or cloud resources. M0 establishes CI, dependency review, Gitleaks, Scorecard and offline OpenTofu validation; the operational workflows remain with their later milestones.
@@ -63,4 +63,4 @@ Draft PR #1 is open for owner review. The PR does not deploy the site or create 
 
 ## Approval requested
 
-The owner approved this plan on 15 December 2026. The M0 implementation is recorded in the explainer and review. Local checks and GitHub checks pass. The WSL2 walkthrough and owner review remain before M0 can be accepted.
+The owner approved this plan on 15 December 2026. The M0 implementation is recorded in the explainer and review. Local and GitHub checks pass; the owner reports executing the WSL2 guide. Final PR review and merge remain.
