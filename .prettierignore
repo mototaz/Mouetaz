@@ -1,5 +1,6 @@
 docs/spec/**
 docs/MASTER_PROMPT.md
+/index.html
 work/**
 .pnpm-store/**
 node_modules/**
