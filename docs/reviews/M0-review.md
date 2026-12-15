@@ -36,6 +36,7 @@ were created.
 - The connected public GitHub repository has draft PR #1 (`codex/m0-foundations` → `main`). Hosted checks pass, but the PR still needs owner review and merge. Branch protection remains unverified.
 - The implementation host is Windows. The owner reports WSL2 is installed, but the current session returns `Wsl/E_ACCESSDENIED`; the Linux walkthrough has not been tested. Node 24.22.2 was downloaded into ignored `work/` solely for local checks.
 - The WSL guide was corrected after the first owner attempt: pnpm 12's native setup was skipped by `--ignore-scripts`, and commands were run from the home directory. The updated guide still needs owner verification.
+- The first Linux `pnpm dev` attempt started all three Wrangler processes together. Their HTTP ports were distinct, but the default inspector port selection raced. The launcher now passes a unique inspector port to each Worker; this fix still needs verification in WSL.
 - Cloudflare read-only inspection found an active zone with DNSSEC enabled, mail-routing records and no website DNS records, Pages project or Worker deployment. No Cloudflare changes or deployments were made. Account billing subscriptions could not be inspected because the connection lacks the required scope.
 - The Playwright smoke assertion passed in output, but the test runner did not close cleanly, so its process exit is unresolved.
 - The local workers are intentionally empty M0 skeletons. They do not implement dashboard authentication, portfolio access, persistence or product features.

@@ -90,9 +90,10 @@ pnpm dev
 ```
 
 Wrangler starts local Workers for the portfolio at `http://localhost:4321`, dashboard at
-`http://localhost:5173`, and scheduler at `http://localhost:8788`. Wrangler emulates the Worker
-runtime and local D1/R2 bindings; no Cloudflare account or credentials are used. These are M0
-skeletons, not application features. Stop them with Ctrl+C.
+`http://localhost:5173`, and scheduler at `http://localhost:8788`. Each Worker also has a distinct
+local inspector port so the simultaneous startup does not race to bind Wrangler's default inspector
+port. Wrangler emulates the Worker runtime and local D1/R2 bindings; no Cloudflare account or
+credentials are used. These are M0 skeletons, not application features. Stop them with Ctrl+C.
 
 ## Checks
 
