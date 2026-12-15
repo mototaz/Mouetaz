@@ -1,0 +1,17 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "mz-portfolio-local",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": { "APP_NAME": "portfolio" },
+  "d1_databases": [
+    { "binding": "ACCESS_DB", "database_name": "local-access", "database_id": "local-access" },
+    {
+      "binding": "PUBLISHED_DB",
+      "database_name": "local-published",
+      "database_id": "local-published",
+    },
+  ],
+  "r2_buckets": [{ "binding": "PUBLIC_MEDIA", "bucket_name": "local-public-media" }],
+}

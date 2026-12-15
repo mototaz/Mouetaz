@@ -1,0 +1,13 @@
+pre-commit:
+  parallel: true
+  commands:
+    secrets:
+      run: gitleaks protect --staged --redact
+    format:
+      run: pnpm exec prettier --check {staged_files}
+    lint:
+      run: pnpm exec eslint {staged_files}
+pre-push:
+  commands:
+    tests:
+      run: pnpm test

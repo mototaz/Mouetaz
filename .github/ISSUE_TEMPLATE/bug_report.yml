@@ -1,0 +1,12 @@
+name: Bug report
+description: Report a problem using sample data only.
+body:
+  - type: markdown
+    attributes:
+      value: Do not include personal content, credentials, private links, or account identifiers.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+    validations:
+      required: true

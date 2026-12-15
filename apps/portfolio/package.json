@@ -1,0 +1,8 @@
+{
+  "name": "@mz/portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "wrangler deploy --dry-run --outdir=dist"
+  }
+}
