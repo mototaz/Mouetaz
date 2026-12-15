@@ -47,4 +47,3 @@ export function applySecurityHeaders(response: Response, nonce: string): Respons
     headers,
   });
 }
-

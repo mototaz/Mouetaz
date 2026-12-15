@@ -99,4 +99,3 @@ export async function authorizeDashboardRequest(
   }
   return { authorized: true, kind: "owner", claims };
 }
-

@@ -109,4 +109,3 @@ describe("Cloudflare Access JWT verification", () => {
     );
   });
 });
-

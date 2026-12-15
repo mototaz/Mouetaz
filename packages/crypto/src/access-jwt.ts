@@ -190,4 +190,3 @@ export function createAccessJwtVerifier(options: AccessJwtVerifierOptions) {
     return claims;
   };
 }
-

@@ -1,5 +1,3 @@
-/// <reference types="@cloudflare/workers-types" />
-
 import { authorizeDashboardRequest } from "./auth.js";
 import { applySecurityHeaders, createSecurityNonce } from "./security.js";
 
@@ -24,4 +22,3 @@ export default {
     return applySecurityHeaders(json({ error: "Not found" }, 404), nonce);
   },
 } satisfies ExportedHandler<Env>;
-

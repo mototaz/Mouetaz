@@ -9,6 +9,7 @@ export default tseslint.config(
       "**/node_modules/**",
       "**/.wrangler/**",
       "work/**",
+      "apps/dash/worker-configuration.d.ts",
       "pnpm-lock.yaml",
       "docs/spec/**",
     ],
