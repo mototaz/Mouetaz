@@ -29,7 +29,7 @@ First review and merge M0 PR #1 and complete the WSL2 walkthrough. Later, before
 
 ## Current progress
 
-M0 is merged, and the owner reports completing its WSL2 development walkthrough. M1 local implementation is now underway. The first increment adds Cloudflare Access JWT verification, session and recovery-code primitives, and the service-token route allowlist with unit tests. It does not yet implement the complete login or staging setup. Staging remains blocked until the state and billing preflight is approved.
+M0 is merged, and the owner reports completing its WSL2 development walkthrough. M1 local implementation is underway. The current increment adds Cloudflare Access JWT verification, session and recovery-code primitives, service-token route restrictions, the initial local D1 schema, audit-chain helpers, CSRF checks and security headers. It does not yet implement the complete login or staging setup. Staging remains blocked until the state and billing preflight is approved.
 
 No DNS records, Cloudflare resources, email messages, billing changes or deployments have been created. Live R2 remains excluded.
 

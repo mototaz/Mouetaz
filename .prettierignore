@@ -1,7 +1,9 @@
 docs/spec/**
 docs/MASTER_PROMPT.md
 /index.html
+apps/dash/worker-configuration.d.ts
 work/**
 .pnpm-store/**
 node_modules/**
 pnpm-lock.yaml
+

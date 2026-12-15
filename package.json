@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply local-core --local --force --config apps/dash/wrangler.jsonc",
     "lint": "eslint .",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
@@ -31,3 +32,4 @@
     "wrangler": "4.173.1"
   }
 }
+

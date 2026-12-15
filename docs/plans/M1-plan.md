@@ -65,24 +65,26 @@ Live R2 is excluded from this plan. R2 can bill usage above its included allowan
 
 ## Owner actions
 
-- Review and merge M0 PR #1; complete the WSL2 walkthrough.
+- Review the incremental M1 PR and continue the local-stage checks in the Ubuntu WSL2 checkout.
 - Before any staging activation, secure the Cloudflare account with passkey/security-key MFA and confirm that Zero Trust remains on its Free plan.
 - Follow owner guide D–G for GitHub identity-provider setup, service-token creation, verified email destination, Turnstile secrets and least-privilege API tokens. Keep client secrets and private keys out of chat and repository files.
 - Review the staging DNS names and proposed OpenTofu plan before any `apply`. The owner runs and approves that apply; the agent does not create the accounts, tokens, Access policies or DNS records.
 
-## Open questions
+## Open questions before staging activation
 
-1. Does the owner approve the local-only M1 implementation described here, with no Cloudflare mutations or deployments?
-2. Which local Cloudflare Access Free plan confirmation and identity-provider details does the owner see? Stop if the screen offers a paid plan.
-3. How should the OpenTofu state be stored if R2 remains excluded? Staging activation cannot proceed until this is resolved.
-4. Is the owner willing to defer live R2 until a future plan can guarantee the requested $0 spend boundary?
+1. How will OpenTofu state be stored if R2 remains excluded? Staging activation cannot proceed until a no-cost state design is resolved.
+2. Can the owner confirm the current Zero Trust Free plan, acceptable billing safeguard and Access setup details before any activation? Stop if a screen offers a paid plan.
+3. Live R2 remains deferred until a future plan can guarantee the requested $0 spend boundary.
 
 ## Current progress
 
 - Implemented an RS256 Cloudflare Access JWT verifier with JWKS key rotation, issuer, audience, expiry, not-before and owner identity checks.
 - Added opaque session token and recovery-code hashing primitives, fixed idle/absolute lifetime calculations, and a secure host-only cookie formatter.
 - Added an exact service-token route allowlist for the three approved operations endpoints.
-- Added unit coverage for the verifier, session primitives and service-token route policy.
-- Remaining local-stage tasks include the database migrations, passkey/session persistence, step-up and recovery flows, audit chain, CSRF/security headers, rate limiting, Turnstile/email code, infrastructure validation, docs/runbooks and a full review.
+- Added D1 migrations for passkeys, sessions, one-time challenges, recovery codes, authentication failures, rate-limit counters and append-only audit records. Local development applies these migrations only to Wrangler's local database.
+- Added canonical audit-chain hashing and verification, nonce-based security headers on every dashboard response, and a same-origin/JSON CSRF check helper.
+- Generated Worker environment types from the Wrangler config so D1 and R2 bindings stay in sync with the app.
+- Added unit coverage for JWTs, session primitives, service-token routes, audit-chain integrity, CSRF checks and security headers.
+- Remaining local-stage tasks include passkey ceremonies and persistence, step-up and recovery flows, using the CSRF/rate-limit helpers in routes, Turnstile/email integration, test-key local login, complete security/runbook docs, OpenTofu validation and a full review.
 - No Cloudflare writes, DNS changes, infrastructure apply, deployment, R2 creation or billing changes have been made.
 

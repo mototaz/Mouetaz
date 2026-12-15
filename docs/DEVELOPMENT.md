@@ -59,7 +59,7 @@ repository yet, open Ubuntu and run:
 
 ```sh
 mkdir -p ~/src
-git clone --branch codex/m0-foundations https://github.com/mototaz/Mouetaz.git ~/src/Mouetaz
+git clone https://github.com/mototaz/Mouetaz.git ~/src/Mouetaz
 ```
 
 Then enter the repository and confirm it contains the root manifest:
@@ -89,11 +89,12 @@ list in an ADR.
 pnpm dev
 ```
 
-Wrangler starts local Workers for the portfolio at `http://localhost:4321`, dashboard at
-`http://localhost:5173`, and scheduler at `http://localhost:8788`. Each Worker also has a distinct
-local inspector port so the simultaneous startup does not race to bind Wrangler's default inspector
-port. Wrangler emulates the Worker runtime and local D1/R2 bindings; no Cloudflare account or
-credentials are used. These are M0 skeletons, not application features. Stop them with Ctrl+C.
+Wrangler first applies the dashboard migrations to the local-only `local-core` database, then starts
+the portfolio at `http://localhost:4321`, dashboard at `http://localhost:5173`, and scheduler at
+`http://localhost:8788`. Each Worker has a distinct inspector port. Wrangler emulates the Worker
+runtime and local D1/R2 bindings; no Cloudflare account or remote database is used. The dashboard
+currently fails closed with HTTP 503 until Access settings are configured; local test-key login is a
+follow-up task. Stop the Workers with Ctrl+C.
 
 ## Checks
 
@@ -117,3 +118,4 @@ using the standalone installer. If `pnpm dev` or `pnpm check` says a command was
 `tests/fixtures/sample-content.json` is fictional and labelled. Seed data must be used only in local
 and staging environments. Never add real personal content, credentials, invitation links, contact
 details or account identifiers. `.dev.vars.example` and secret examples use dummy placeholders only.
+

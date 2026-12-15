@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,6 +9,21 @@ const apps = [
 ];
 const root = fileURLToPath(new URL("../", import.meta.url));
 const wrangler = resolve(root, "node_modules/wrangler/bin/wrangler.js");
+execFileSync(
+  process.execPath,
+  [
+    wrangler,
+    "d1",
+    "migrations",
+    "apply",
+    "local-core",
+    "--local",
+    "--force",
+    "--config",
+    "apps/dash/wrangler.jsonc",
+  ],
+  { cwd: root, stdio: "inherit" },
+);
 let stopping = false;
 const children = apps.map(([name, port, inspectorPort]) =>
   spawn(
@@ -52,3 +67,4 @@ await Promise.all(
       }),
   ),
 );
+
