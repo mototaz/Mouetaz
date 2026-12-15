@@ -55,12 +55,12 @@ Completion status is unknown. The owner should also connect this local workspace
 
 ## Open questions
 
-1. Have setup guide A–C been completed, and should the implementation proceed in this Windows workspace or in a WSL checkout? The brief specifies WSL for development, but this workspace is on Windows.
-2. Has `github.com/Mototaz/Mouetaz` already been created? No remote is attached here, so its status cannot be confirmed.
-3. The master prompt requires each change to merge through a pull request. A local `feat/m0-foundations` branch now exists, but a pull request cannot be opened until the actual GitHub checkout/remote is connected.
+1. The owner must complete the fresh-machine walkthrough in WSL2; WSL2 is not installed on the implementation host.
+2. The owner reports owning `mouetaz.com`. Registrar protections and DNS settings remain unverified, as do GitHub MFA and repository security settings.
+3. The public `mototaz/Mouetaz` repository exists. M0 is being prepared on `codex/m0-foundations` for a draft pull request; CI has not yet run.
 4. “All CI and security workflows” in M0 is broad, while deploy, backup, restore and uptime jobs depend on later apps or cloud resources. M0 establishes CI, dependency review, Gitleaks, Scorecard and offline OpenTofu validation; the operational workflows remain with their later milestones.
 5. Current Node.js, pnpm, package and OpenTofu versions were checked and recorded in `docs/adr/0001-toolchain-and-local-runtime.md`. Provider free-tier limits will be rechecked before later milestones rely on them.
 
 ## Approval requested
 
-The owner approved this plan on 15 December 2026. The M0 implementation is recorded in the explainer and review. Local checks are green; GitHub CI and the fresh WSL2 walkthrough remain unverified because no remote repository is connected and WSL2 is not installed on the current host.
+The owner approved this plan on 15 December 2026. The M0 implementation is recorded in the explainer and review. Local checks are green; GitHub CI and the fresh WSL2 walkthrough remain unverified. The public repository is connected, and WSL2 is not installed on the current host.
