@@ -2,12 +2,13 @@
 
 Technical words are explained here in alphabetical order.
 
-- **Branch** — a separate line of changes that can be reviewed before joining the main code. M0 is on `feat/m0-foundations`.
+- **Branch** — a separate line of changes that can be reviewed before joining the main code. M0 is on `codex/m0-foundations`.
 - **CI (continuous integration)** — automatic checks that run against code changes before they can be merged. See M0 and `.github/workflows/ci.yml`.
 - **Cloudflare Worker** — a small program that runs on Cloudflare's network. Wrangler runs these Workers locally for this project. See the architecture specification and M0.
 - **Command Centre** — your private dashboard for ideas, journal, tasks, projects, files and site operations. See the project overview.
 - **D1 and R2** — Cloudflare's database and object-file storage services. Wrangler emulates these locally for development. See the architecture specification.
 - **Dependabot** — GitHub's tool that proposes updates for packages and workflow actions. See `.github/dependabot.yml`.
+- **DNSSEC** — a DNS security feature that lets resolvers verify that DNS answers have not been changed in transit. The domain zone reports it as active.
 - **End-to-end encryption** — your browser encrypts information before sending it, so the server stores unreadable ciphertext. See the security specification and M2/M3 chapters.
 - **ESLint** — a tool that checks code for common mistakes and project rule violations. See M0 and `eslint.config.js`.
 - **Gitleaks** — a tool that scans code changes for values that look like passwords or access keys. See M0 and `.gitleaks.toml`.
@@ -18,6 +19,7 @@ Technical words are explained here in alphabetical order.
 - **Monorepo** — one repository that holds several related apps and shared code packages. See the M0 plan.
 - **OpenTofu** — a tool for describing and checking cloud infrastructure as configuration files. M0 only adds an empty, offline-checked skeleton in `infra/`.
 - **Playwright** — a browser automation tool that checks pages by opening them in a real browser. See M0 and `tests/e2e/`.
+- **Pages project** — a Cloudflare service that builds and serves a website. No project is configured for this domain yet.
 - **pnpm** — the package manager used to install the exact tools recorded in the lockfile. See M0 and `package.json`.
 - **Portfolio** — the invite-only professional website at `mouetaz.com`. See the product specification.
 - **Prettier** — a tool that formats code and documentation consistently. See M0 and `.prettierrc.json`.

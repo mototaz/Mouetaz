@@ -1,6 +1,6 @@
 # M0 plan — Foundations
 
-**Status:** Approved by owner; implementation prepared on `feat/m0-foundations`.
+**Status:** Approved by owner; implementation is on draft PR #1 from `codex/m0-foundations`.
 
 ## Scope
 
@@ -45,22 +45,22 @@ No cloud resources, paid plans, paid add-ons or external accounts will be create
 
 ## Owner actions
 
-Complete or confirm setup guide A–C before relying on M0's WSL development instructions:
+Remaining setup items before relying on M0's WSL development instructions:
 
-- **A — Machine:** WSL2/Ubuntu, VS Code with WSL extension, development tools, and Git identity.
-- **B — GitHub:** MFA and repository security settings; create the public `Mototaz/Mouetaz` repository. Keep the pack README out of it.
-- **C — Domain:** register `mouetaz.com`, enable account protections, DNSSEC, registrar lock and auto-renew. Domain registration may incur the planned domain cost; no purchase is performed by this plan.
+- **A — Machine:** The owner reports WSL2 is installed; complete the walkthrough in `docs/DEVELOPMENT.md`. This session cannot access WSL.
+- **B — GitHub:** The public `mototaz/Mouetaz` repository exists and the owner reports enabling the dependency graph. MFA and other repository security settings remain unverified. Keep the pack README out of it.
+- **C — Domain:** The owner reports owning `mouetaz.com`; the Cloudflare zone is active and DNSSEC is enabled. Confirm registrar lock and auto-renew. No website DNS or deployment has been set up.
 
-Completion status is unknown. The owner should also connect this local workspace to the GitHub checkout when ready; this plan does not create a remote repository or push files.
+Draft PR #1 is open for owner review. The PR does not deploy the site or create cloud resources.
 
 ## Open questions
 
-1. The owner must complete the fresh-machine walkthrough in WSL2; WSL2 is not installed on the implementation host.
-2. The owner reports owning `mouetaz.com`. Registrar protections and DNS settings remain unverified, as do GitHub MFA and repository security settings.
-3. The public `mototaz/Mouetaz` repository exists. M0 is being prepared on `codex/m0-foundations` for a draft pull request; CI has not yet run.
+1. The owner reports that WSL2 is installed. The fresh-machine walkthrough is still pending because this session cannot access WSL (`Wsl/E_ACCESSDENIED`).
+2. The owner reports owning `mouetaz.com`; Cloudflare confirms the zone is active and DNSSEC is enabled. Registrar lock and auto-renew status are not verified. No website records or deployment exist yet.
+3. The public `mototaz/Mouetaz` repository exists. Draft PR #1 is open from `codex/m0-foundations`; GitHub CI, secret scan, infrastructure validation and Dependency Review pass.
 4. “All CI and security workflows” in M0 is broad, while deploy, backup, restore and uptime jobs depend on later apps or cloud resources. M0 establishes CI, dependency review, Gitleaks, Scorecard and offline OpenTofu validation; the operational workflows remain with their later milestones.
 5. Current Node.js, pnpm, package and OpenTofu versions were checked and recorded in `docs/adr/0001-toolchain-and-local-runtime.md`. Provider free-tier limits will be rechecked before later milestones rely on them.
 
 ## Approval requested
 
-The owner approved this plan on 15 December 2026. The M0 implementation is recorded in the explainer and review. Local checks are green; GitHub CI and the fresh WSL2 walkthrough remain unverified. The public repository is connected, and WSL2 is not installed on the current host.
+The owner approved this plan on 15 December 2026. The M0 implementation is recorded in the explainer and review. Local checks and GitHub checks pass. The WSL2 walkthrough and owner review remain before M0 can be accepted.

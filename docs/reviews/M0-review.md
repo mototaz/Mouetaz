@@ -1,15 +1,15 @@
 # M0 review — Foundations
 
-**Status:** Implementation prepared locally; milestone acceptance is waiting on owner setup and external verification.
+**Status:** Draft PR #1 is open and all hosted checks pass. M0 acceptance awaits owner review and the WSL2 walkthrough.
 
 ## Acceptance criteria and evidence
 
-| Criterion                                                   | Status       | Evidence                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ----------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CI is green on the skeleton apps                            | Partial      | Local Prettier, ESLint, TypeScript, Vitest and Wrangler dry-run checks passed. GitHub CI has not run because no remote repository is connected. The exact pnpm 12.29 install could not finish on this Windows sandbox because pnpm cannot create workspace symlinks; Linux/WSL remains unverified.                                                                                                                           |
-| A planted fake secret is blocked locally and in CI          | Partial      | `scripts/check-canary.mjs` detected the synthetic canary with Gitleaks 8.30.1. A staged-canary check also returned a leak finding; the empty Git repository printed an extra “could not resolve HEAD” message, so a normal hooked commit still needs a run after the repository has a first commit. The CI has a pinned Gitleaks scan and an independently checksum-verified CLI canary step, but neither has run on GitHub. |
-| A fresh WSL2 machine reaches `pnpm dev` in under 30 minutes | Not verified | `docs/DEVELOPMENT.md` now has pinned installation commands and start instructions. WSL2 is not installed on this host.                                                                                                                                                                                                                                                                                                       |
-| The owner can follow the M0 explainer without help          | Not verified | The explainer has a project overview, folder map, M0 plan, step, timeline entry and glossary additions. Owner walkthrough has not happened.                                                                                                                                                                                                                                                                                  |
+| Criterion                                                   | Status       | Evidence                                                                                                                                                                                                                                                     |
+| ----------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CI is green on the skeleton apps                            | Pass         | GitHub CI passed on draft PR #1 after excluding the pre-existing root `index.html` from formatting checks. Local Prettier, ESLint, TypeScript, Vitest and Wrangler dry-run checks also passed. The exact pnpm 12.29 install remains unverified in Linux/WSL. |
+| A planted fake secret is blocked locally and in CI          | Pass         | `scripts/check-canary.mjs` detected the synthetic canary locally; the hosted secret scan and canary step passed on PR #1. The staged-canary check also detected the fixture locally.                                                                         |
+| A fresh WSL2 machine reaches `pnpm dev` in under 30 minutes | Not verified | The owner reports WSL2 is installed. This session cannot access it (`Wsl/E_ACCESSDENIED`), so the documented install, `pnpm check`, and local stack walkthrough were not run.                                                                                |
+| The owner can follow the M0 explainer without help          | Not verified | The explainer has a project overview, folder map, M0 plan, step, timeline entry and glossary additions. Owner walkthrough has not happened.                                                                                                                  |
 
 ## Local checks run
 
@@ -33,18 +33,18 @@ were created.
 
 ## Known limitations
 
-- This folder has no connected GitHub remote, no initial commit and no pull request. Branch protection, repository settings, and hosted CI therefore remain unverified.
-- The host is Windows with Node 20 installed and WSL2 absent. Node 24.22.2 was downloaded into ignored `work/` solely for local checks; the actual WSL2 setup has not been tested.
+- The connected public GitHub repository has draft PR #1 (`codex/m0-foundations` → `main`). Hosted checks pass, but the PR still needs owner review and merge. Branch protection remains unverified.
+- The implementation host is Windows. The owner reports WSL2 is installed, but the current session returns `Wsl/E_ACCESSDENIED`; the Linux walkthrough has not been tested. Node 24.22.2 was downloaded into ignored `work/` solely for local checks.
+- Cloudflare read-only inspection found an active zone with DNSSEC enabled, mail-routing records and no website DNS records, Pages project or Worker deployment. No Cloudflare changes or deployments were made. Account billing subscriptions could not be inspected because the connection lacks the required scope.
 - The Playwright smoke assertion passed in output, but the test runner did not close cleanly, so its process exit is unresolved.
 - The local workers are intentionally empty M0 skeletons. They do not implement dashboard authentication, portfolio access, persistence or product features.
 
 ## How to verify it yourself
 
-1. Complete setup guide A–C in `docs/spec/07_OWNER_SETUP_GUIDE.md` and open the repository inside WSL2.
-2. Connect the local branch to `github.com/Mototaz/Mouetaz`, push it and open the M0 pull request. Review CI and fix any failures before merging.
-3. Follow `docs/DEVELOPMENT.md` from a clean WSL2 environment and time the install through `pnpm dev`.
-4. Install Lefthook and temporarily stage the labelled synthetic canary to confirm the local hook blocks it; remove that staged test immediately afterward.
-5. Read [the M0 explainer](../explainer/M0-foundations.md) and note any step that needs a clearer explanation.
+1. Review draft PR #1 and merge it when satisfied.
+2. Open the repository inside WSL2 and follow `docs/DEVELOPMENT.md`; time the setup through `pnpm dev`.
+3. Install Lefthook and temporarily stage the labelled synthetic canary to confirm the local hook blocks it; remove that staged test immediately afterward.
+4. Read [the M0 explainer](../explainer/M0-foundations.md) and note any step that needs a clearer explanation.
 
 ## Explainer
 
