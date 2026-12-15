@@ -20,8 +20,15 @@ curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bas
 source ~/.bashrc
 nvm install 24.22.2
 nvm use 24.22.2
-npm install --global pnpm@12.29.0 --ignore-scripts
+npm uninstall --global pnpm
+curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=12.29.0 sh -
+source ~/.bashrc
+pnpm --version
 ```
+
+The standalone installer installs the pinned pnpm native binary. Do not install pnpm with
+`npm install --global ... --ignore-scripts`: pnpm's binary setup would be skipped. Project
+dependencies still install with scripts disabled below.
 
 Install pinned OpenTofu and Gitleaks binaries with their published SHA-256 checksums:
 
@@ -42,12 +49,29 @@ source "$HOME/.bashrc"
 ```
 
 The exact versions and release sources are recorded in `docs/adr/0001-toolchain-and-local-runtime.md`.
-M0 could not run this fresh-machine walkthrough because WSL2 is not installed on its implementation
-host, so the under-30-minute acceptance check still needs owner verification.
+The owner reports WSL2 is installed, but the implementation session cannot access it. The
+under-30-minute acceptance check still needs verification from the Ubuntu environment.
 
 ## Install
 
-From the repository root in WSL:
+Keep the checkout in Ubuntu's Linux filesystem, not under `/mnt/c`. If you have not cloned the
+repository yet, open Ubuntu and run:
+
+```sh
+mkdir -p ~/src
+git clone --branch codex/m0-foundations https://github.com/mototaz/Mouetaz.git ~/src/Mouetaz
+```
+
+Then enter the repository and confirm it contains the root manifest:
+
+```sh
+cd ~/src/Mouetaz
+pwd
+test -f package.json
+```
+
+`pwd` should begin with `/home/`, and `test -f package.json` should exit without an error. Run the
+following commands from this repository root:
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -82,6 +106,10 @@ pnpm test:e2e
 secret hook also needs `gitleaks` installed; it runs against staged changes. Lefthook is installed
 into Git by the `lefthook install` command above; then `git commit` runs the local secret, format and
 lint checks, and `git push` runs unit tests.
+
+If pnpm reports that its native binary setup script was skipped, repeat the pnpm installation above
+using the standalone installer. If `pnpm dev` or `pnpm check` says a command was not found, run
+`pwd` and `test -f package.json` to confirm you are in the repository root rather than `~`.
 
 ## Sample data and secrets
 

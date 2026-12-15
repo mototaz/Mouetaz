@@ -31,6 +31,12 @@ First I set up one repository for the portfolio, dashboard, background scheduler
 - **What remains:** This session cannot access WSL (`Wsl/E_ACCESSDENIED`), so the development walkthrough is still open. The draft PR also awaits your review.
 - **New words:** DNSSEC and Pages project (added to the glossary).
 
+### Step 0.3: Fix the WSL setup instructions (15 December 2026)
+
+- **What happened:** Your first attempt showed pnpm's native binary setup had been skipped. The guide installed pnpm with `--ignore-scripts`, which also disabled pnpm's required bootstrap step. The commands were run from `~`, outside the repository, so no `dev` or `check` scripts were available.
+- **What changed:** The guide now installs the pinned pnpm 12.29.0 native binary with pnpm's official standalone installer, keeps dependency install scripts disabled inside the project, and checks that `package.json` exists before starting commands.
+- **What remains:** Pull the updated branch and rerun the development guide from the repository root. This session cannot access WSL directly.
+
 ## What you have now
 
 The repository contains the workspace structure and three starter Workers. Local checks passed, except the Playwright process did not close cleanly. All hosted checks pass on draft PR #1. The Cloudflare zone is active and DNSSEC is on, but there are no website DNS records, Pages project or Worker deployments; no DNS or hosting changes were made. M0's WSL2 acceptance remains unverified because this session cannot access WSL. Review the [M0 review](../reviews/M0-review.md), complete the WSL walkthrough, and merge the PR when satisfied.
