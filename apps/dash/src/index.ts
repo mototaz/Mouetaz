@@ -1,4 +1,4 @@
-import { authorizeDashboardRequest } from "./auth.js";
+import { authorizeDashboardRequest, type DashAuthEnv } from "./auth.js";
 import { applySecurityHeaders, createSecurityNonce } from "./security.js";
 
 function json(body: unknown, status = 200): Response {
@@ -6,7 +6,7 @@ function json(body: unknown, status = 200): Response {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: DashAuthEnv): Promise<Response> {
     const nonce = createSecurityNonce();
     const authorization = await authorizeDashboardRequest(request, env);
     if (!authorization.authorized)
@@ -21,4 +21,4 @@ export default {
     }
     return applySecurityHeaders(json({ error: "Not found" }, 404), nonce);
   },
-} satisfies ExportedHandler<Env>;
+};

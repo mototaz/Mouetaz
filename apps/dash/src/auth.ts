@@ -3,16 +3,13 @@ import {
   type AccessClaims,
 } from "../../../packages/crypto/src/access-jwt.js";
 
-export type DashAuthEnv = Partial<
-  Pick<
-    Env,
-    | "ACCESS_JWKS_URL"
-    | "ACCESS_ISSUER"
-    | "ACCESS_AUDIENCE"
-    | "OWNER_EMAIL"
-    | "SERVICE_TOKEN_CLIENT_IDS"
-  >
->;
+export interface DashAuthEnv {
+  ACCESS_JWKS_URL?: string;
+  ACCESS_ISSUER?: string;
+  ACCESS_AUDIENCE?: string;
+  OWNER_EMAIL?: string;
+  SERVICE_TOKEN_CLIENT_IDS?: string;
+}
 
 export type AuthResult =
   | { authorized: true; kind: "owner" | "service"; claims: AccessClaims }

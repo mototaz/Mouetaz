@@ -9,7 +9,6 @@
 - Service-token client identity allowlisting for exactly `GET /api/health`, `POST /api/ops/backup-runs` and `POST /api/ops/restore-drills`.
 - Local D1 migration for passkeys, sessions, one-time challenge hashes, recovery codes, failed-auth tracking, rate-limit counters and append-only audit rows. `pnpm dev` applies it to the local D1 database before starting Workers.
 - Canonical audit-chain hashing and verification helpers, nonce-based security headers, and a same-origin/JSON CSRF check helper.
-- Generated Worker binding types from the pinned Wrangler configuration; Access variables default to empty and keep the dashboard closed until configured.
 - Unit tests cover JWT acceptance and rejection, session lifetime and cookie properties, recovery-code normalization, service-token route restrictions, audit-chain tampering, CSRF checks and security headers.
 
 ## Verification
