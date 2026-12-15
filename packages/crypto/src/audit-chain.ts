@@ -67,4 +67,3 @@ export async function verifyAuditChain(records: readonly AuditRecord[]): Promise
   }
   return true;
 }
-

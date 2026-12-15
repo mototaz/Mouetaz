@@ -48,4 +48,3 @@ describe("audit hash chain", () => {
     expect(await verifyAuditChain([{ ...records[0]!, seq: 4 }])).toBe(false);
   });
 });
-

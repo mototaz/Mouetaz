@@ -6,4 +6,3 @@ work/**
 .pnpm-store/**
 node_modules/**
 pnpm-lock.yaml
-

@@ -27,4 +27,3 @@
 - These primitives are not a complete login system. The protected Worker fails closed with HTTP 503 until Cloudflare Access settings are configured; no local test-key bypass has been added.
 - The Access verifier and token route policy need security review before any remotely reachable deployment.
 - No OpenTofu apply, deployment, DNS change, Cloudflare resource creation, R2 use or billing change has occurred. Staging remains blocked by the separate preflight and unresolved no-cost state design.
-
