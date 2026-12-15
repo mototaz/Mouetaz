@@ -52,3 +52,4 @@ describe("session and recovery primitives", () => {
     expect(() => sessionCookie(token, 0)).toThrow("Invalid session lifetime");
   });
 });
+

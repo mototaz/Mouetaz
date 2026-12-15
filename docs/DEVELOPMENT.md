@@ -118,3 +118,4 @@ using the standalone installer. If `pnpm dev` or `pnpm check` says a command was
 `tests/fixtures/sample-content.json` is fictional and labelled. Seed data must be used only in local
 and staging environments. Never add real personal content, credentials, invitation links, contact
 details or account identifiers. `.dev.vars.example` and secret examples use dummy placeholders only.
+

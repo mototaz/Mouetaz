@@ -24,3 +24,4 @@ export default {
     return applySecurityHeaders(json({ error: "Not found" }, 404), nonce);
   },
 } satisfies ExportedHandler<Env>;
+

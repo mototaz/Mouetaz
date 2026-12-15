@@ -20,6 +20,7 @@
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e && pnpm build"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261208.1",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.0",
     "eslint": "10.17.0",

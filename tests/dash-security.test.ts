@@ -60,3 +60,4 @@ describe("dashboard request protections", () => {
     expect(await response.json()).toEqual({ ok: true });
   });
 });
+
