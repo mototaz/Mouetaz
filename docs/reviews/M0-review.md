@@ -1,6 +1,6 @@
 # M0 review — Foundations
 
-**Status:** PR #1 is ready for final review; all hosted checks pass. The owner reports executing the WSL2 walkthrough. This session cannot inspect WSL logs or timing.
+**Status:** M0 is complete and merged in main. The owner reports executing the WSL2 walkthrough; this session cannot inspect WSL logs or timing.
 
 ## Acceptance criteria and evidence
 
@@ -51,3 +51,4 @@ were created.
 ## Explainer
 
 See [M0 — Foundations](../explainer/M0-foundations.md). The timeline and glossary are current with this review.
+
