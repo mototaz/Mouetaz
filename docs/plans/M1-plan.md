@@ -82,8 +82,9 @@ Live R2 is excluded from this plan. R2 can bill usage above its included allowan
 - Added opaque session token and recovery-code hashing primitives, fixed idle/absolute lifetime calculations, and a secure host-only cookie formatter.
 - Added an exact service-token route allowlist for the three approved operations endpoints.
 - Added D1 migrations for passkeys, sessions, one-time challenges, recovery codes, authentication failures, rate-limit counters and append-only audit records. Local development applies these migrations only to Wrangler's local database.
+- Added D1 operations for hashed owner sessions, idle refresh with the absolute expiry cap, one-time passkey challenge consumption, and single-use recovery-code consumption.
 - Added canonical audit-chain hashing and verification, nonce-based security headers on every dashboard response, and a same-origin/JSON CSRF check helper.
 - Added HMAC-rotated rate-limit subject keys, an atomic D1 counter helper, and fail-closed Turnstile Siteverify validation that checks the configured hostname/action.
 - Added unit coverage for JWTs, session primitives, service-token routes, audit-chain integrity, CSRF checks and security headers.
-- Remaining local-stage tasks include passkey ceremonies and persistence, step-up and recovery flows, wiring CSRF/rate limits/Turnstile into routes, owner-only email integration, test-key local login, complete security/runbook docs, OpenTofu validation and a full review.
+- Remaining local-stage tasks include WebAuthn passkey ceremonies and credential persistence, step-up flows, wiring CSRF/rate limits/Turnstile into routes, owner-only email integration, test-key local login, complete security/runbook docs, OpenTofu validation and a full review.
 - No Cloudflare writes, DNS changes, infrastructure apply, deployment, R2 creation or billing changes have been made.
