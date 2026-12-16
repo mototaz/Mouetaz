@@ -109,6 +109,11 @@ secret hook also needs `gitleaks` installed; it runs against staged changes. Lef
 into Git by the `lefthook install` command above; then `git commit` runs the local secret, format and
 lint checks, and `git push` runs unit tests.
 
+Before any future staging deployment, run `pnpm staging:preflight` with owner-reviewed Access
+configuration in the environment. It fails closed unless `DEPLOY_APPROVED=true`, rejects paid-action
+flags and refuses live R2. A passing preflight does not deploy; the owner must still review and run
+the deployment command.
+
 If pnpm reports that its native binary setup script was skipped, repeat the pnpm installation above
 using the standalone installer. If `pnpm dev` or `pnpm check` says a command was not found, run
 `pwd` and `test -f package.json` to confirm you are in the repository root rather than `~`.
@@ -118,3 +123,4 @@ using the standalone installer. If `pnpm dev` or `pnpm check` says a command was
 `tests/fixtures/sample-content.json` is fictional and labelled. Seed data must be used only in local
 and staging environments. Never add real personal content, credentials, invitation links, contact
 details or account identifiers. `.dev.vars.example` and secret examples use dummy placeholders only.
+
