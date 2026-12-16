@@ -164,6 +164,40 @@ export async function recordOwnerPasskeyUse(
   return row !== null;
 }
 
+export async function markOwnerSessionStepUp(
+  db: OwnerAuthDatabase,
+  token: string,
+  now = Date.now(),
+): Promise<boolean> {
+  const sessionHash = await hashSessionToken(token);
+  const row = await db
+    .prepare(
+      "UPDATE owner_sessions SET step_up_at = ? WHERE session_hash = ? AND revoked_at IS NULL AND expires_at > ? RETURNING session_hash",
+    )
+    .bind(new Date(now).toISOString(), sessionHash, new Date(now).toISOString())
+    .first<{ session_hash: string }>();
+  return row !== null;
+}
+
+export async function hasRecentOwnerStepUp(
+  db: OwnerAuthDatabase,
+  token: string,
+  now = Date.now(),
+  maxAgeMs = 5 * 60_000,
+): Promise<boolean> {
+  if (!Number.isInteger(maxAgeMs) || maxAgeMs < 1) throw new RangeError("Invalid step-up lifetime");
+  const sessionHash = await hashSessionToken(token);
+  const row = await db
+    .prepare(
+      "SELECT step_up_at FROM owner_sessions WHERE session_hash = ? AND revoked_at IS NULL AND expires_at > ?",
+    )
+    .bind(sessionHash, new Date(now).toISOString())
+    .first<{ step_up_at: string | null }>();
+  if (!row?.step_up_at) return false;
+  const steppedUpAt = Date.parse(row.step_up_at);
+  return Number.isFinite(steppedUpAt) && steppedUpAt <= now && now - steppedUpAt < maxAgeMs;
+}
+
 export async function createOwnerSession(
   db: OwnerAuthDatabase,
   now = Date.now(),

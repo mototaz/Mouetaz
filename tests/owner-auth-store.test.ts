@@ -8,6 +8,8 @@ import {
   touchOwnerSession,
   findOwnerPasskey,
   recordOwnerPasskeyUse,
+  markOwnerSessionStepUp,
+  hasRecentOwnerStepUp,
   type OwnerAuthDatabase,
 } from "../packages/db/src/owner-auth.js";
 import { hashRecoveryCode, hashSessionToken } from "../packages/crypto/src/sessions.js";
@@ -135,6 +137,19 @@ describe("owner auth D1 operations", () => {
     db.firstResults.push({ credential_id: "credential-1" });
     expect(await recordOwnerPasskeyUse(db, "credential-1", 5, now + 1)).toBe(true);
     expect(db.calls[2]?.query).toContain("sign_count < ?");
+  });
+
+  it("limits step-up state to a live session and a short lifetime", async () => {
+    const db = new FakeAuthDatabase();
+    const now = 1_800_000_000_000;
+    db.firstResults.push({ session_hash: "session" });
+    expect(await markOwnerSessionStepUp(db, "s".repeat(43), now)).toBe(true);
+    expect(db.calls[0]?.query).toContain("step_up_at");
+
+    db.firstResults.push({ step_up_at: new Date(now).toISOString() });
+    expect(await hasRecentOwnerStepUp(db, "s".repeat(43), now + 1)).toBe(true);
+    db.firstResults.push({ step_up_at: new Date(now - 5 * 60_000).toISOString() });
+    expect(await hasRecentOwnerStepUp(db, "s".repeat(43), now)).toBe(false);
   });
 });
 
