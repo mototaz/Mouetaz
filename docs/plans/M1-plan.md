@@ -1,6 +1,6 @@
 # M1 plan — Staging infrastructure and dashboard login
 
-**Status:** Local implementation in progress, approved by the owner. Cloudflare activation remains gated.
+**Status:** Local implementation in progress, approved by the owner. Cloudflare Access is explicitly deferred by ADR 0002; remote dashboard activation remains disabled.
 
 ## Gate before implementation
 
@@ -11,19 +11,19 @@ M0 PR #1 has been merged. The owner reports completing the walkthrough in `docs/
 Build the first secure dashboard login and prepare a staging environment. Keep production disabled. Work proceeds in two stages:
 
 1. **Local implementation:** build and test the dashboard authentication, data model and infrastructure configuration locally. No Cloudflare API writes, DNS changes, resource creation, deployment or billing changes.
-2. **Staging activation:** only after a separate owner-reviewed preflight confirms the Free plans, credentials, state handling and cost protections. The owner performs account, DNS, token and secret actions in the setup guide. No production resources are in scope.
+2. **Staging activation:** deferred until the owner separately approves Cloudflare Access billing and confirms the Free-plan terms. No remotely reachable dashboard is enabled before that review.
 
 Live R2 is excluded from this plan. R2 can bill usage above its included allowance and requires a payment method; the current Cloudflare connection cannot inspect account billing settings. Use local R2 emulation in tests. Reconsider live R2 only in a separate plan after the owner chooses an acceptable billing safeguard.
 
 ## Tasks
 
 1. Establish the staging dashboard Worker and its D1 schemas and migrations, using sample data only.
-2. Implement Cloudflare Access JWT verification on every remotely served request: signature, issuer, audience, expiry, not-before and owner identity checks. Test keys work only in local development and are rejected by staging configurations.
-3. Implement passkey registration and login, hashed sessions with the specified idle and absolute expiry, step-up checks, single-use recovery codes and security alerts for sensitive account changes.
+2. Keep the implemented Cloudflare Access JWT verifier ready for a later activation. During this stage, add local test-key authentication only behind an explicit local-development flag; test keys must be rejected outside local development.
+3. Implement passkey registration and login, hashed sessions with the specified idle and absolute expiry, step-up checks, single-use recovery codes and security alerts for sensitive account changes, using local emulation only.
 4. Build the audit log with a verifiable hash chain; add security headers, CSRF/origin checks and API rate limits.
 5. Add service-token verification restricted to the three specified operations endpoints. Unit tests prove the token cannot call other routes.
 6. Add Turnstile verification and owner-only alert email support. Sending is limited to an owner-verified destination on the Workers Free plan; no messages go to other recipients.
-7. Add OpenTofu configuration for staging Access applications, D1 databases, Worker routes, WAF/rate-limit rules and Turnstile. Run formatting, validation and a reviewable plan only. Do not run `tofu apply` or deploy in this stage.
+7. Add offline-safe OpenTofu scaffolding for later staging resources, excluding Access activation and live R2. Run formatting and validation only. Do not run `tofu apply` or deploy the dashboard in this stage.
 8. Add security, authentication, migration, route and configuration tests; document local setup, owner actions, rollback and incident steps; update the M1 explainer and review evidence.
 
 ## Files and packages expected
