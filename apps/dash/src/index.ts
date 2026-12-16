@@ -9,7 +9,11 @@ import {
   type OwnerAuthDatabase,
 } from "../../../packages/db/src/owner-auth.js";
 import { sessionCookie } from "../../../packages/crypto/src/sessions.js";
-import { isCeremonyPurpose } from "./webauthn-auth.js";
+import {
+  completePasskeyAssertion,
+  completePasskeyRegistration,
+  isCeremonyPurpose,
+} from "./webauthn-auth.js";
 
 function json(body: unknown, status = 200): Response {
   return Response.json(body, { status, headers: { "cache-control": "no-store" } });
@@ -26,6 +30,11 @@ async function readJson(request: Request): Promise<Record<string, unknown> | nul
   } catch {
     return null;
   }
+}
+
+function requiredString(body: Record<string, unknown> | null, key: string): string | null {
+  const value = body?.[key];
+  return typeof value === "string" && value.length > 0 && value.length <= 16_384 ? value : null;
 }
 
 export default {
@@ -63,7 +72,11 @@ export default {
       return applySecurityHeaders(response, nonce);
     }
 
-    if (authorization.kind === "owner" && url.pathname !== "/api/auth/challenge") {
+    const ceremonyRoute =
+      url.pathname === "/api/auth/challenge" ||
+      url.pathname === "/api/auth/passkey/registration" ||
+      url.pathname === "/api/auth/passkey/authentication";
+    if (authorization.kind === "owner" && !ceremonyRoute) {
       if (!env.CORE_DB)
         return applySecurityHeaders(json({ error: "Session store unavailable" }, 503), nonce);
       const session = await authenticateOwnerSession(request, env.CORE_DB);
@@ -85,6 +98,71 @@ export default {
         return applySecurityHeaders(json({ error: "Owner session required" }, 401), nonce);
       const challenge = await createAuthChallenge(env.CORE_DB, purpose);
       return applySecurityHeaders(json({ challenge, purpose }), nonce);
+    }
+
+    if (
+      authorization.kind === "owner" &&
+      (url.pathname === "/api/auth/passkey/registration" ||
+        url.pathname === "/api/auth/passkey/authentication")
+    ) {
+      if (request.method !== "POST" || !env.CORE_DB || !env.DASH_ORIGIN) {
+        return applySecurityHeaders(
+          json({ error: "Passkey authentication is unavailable" }, 503),
+          nonce,
+        );
+      }
+      const body = await readJson(request);
+      const challenge = requiredString(body, "challenge");
+      const credentialId = requiredString(body, "credentialId");
+      const clientDataJson = requiredString(body, "clientDataJson");
+      const authenticatorData = requiredString(body, "authenticatorData");
+      if (!challenge || !credentialId || !clientDataJson || !authenticatorData) {
+        return applySecurityHeaders(json({ error: "Invalid passkey response" }, 400), nonce);
+      }
+      const config = { origin: env.DASH_ORIGIN, rpId: env.WEBAUTHN_RP_ID ?? "localhost" };
+      try {
+        if (url.pathname.endsWith("registration")) {
+          const publicKeySpki = requiredString(body, "publicKeySpki");
+          if (!publicKeySpki)
+            return applySecurityHeaders(json({ error: "Invalid passkey response" }, 400), nonce);
+          await completePasskeyRegistration(
+            env.CORE_DB,
+            {
+              challenge,
+              credentialId,
+              publicKeySpki,
+              clientDataJson,
+              authenticatorData,
+              nickname: typeof body?.nickname === "string" ? body.nickname : null,
+            },
+            config,
+          );
+        } else {
+          const signature = requiredString(body, "signature");
+          if (!signature)
+            return applySecurityHeaders(json({ error: "Invalid passkey response" }, 400), nonce);
+          await completePasskeyAssertion(
+            env.CORE_DB,
+            {
+              challenge,
+              credentialId,
+              clientDataJson,
+              authenticatorData,
+              signature,
+            },
+            config,
+          );
+        }
+        const session = await createOwnerSession(env.CORE_DB, Date.now(), {
+          country: request.headers.get("cf-ipcountry"),
+          userAgentSummary: request.headers.get("user-agent"),
+        });
+        const response = json({ status: "ok", expiresAt: session.expiresAt });
+        response.headers.set("set-cookie", sessionCookie(session.token, 15 * 60));
+        return applySecurityHeaders(response, nonce);
+      } catch {
+        return applySecurityHeaders(json({ error: "Passkey authentication failed" }, 401), nonce);
+      }
     }
 
     if (authorization.kind === "owner" && url.pathname === "/api/auth/logout") {

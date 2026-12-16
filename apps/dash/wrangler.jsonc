@@ -1,0 +1,41 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "mz-dash-local",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "APP_NAME": "dash",
+    "ACCESS_JWKS_URL": "",
+    "ACCESS_ISSUER": "",
+    "ACCESS_AUDIENCE": "",
+    "OWNER_EMAIL": "",
+    "SERVICE_TOKEN_CLIENT_IDS": "",
+    "LOCAL_TEST_AUTH": "false",
+    "LOCAL_TEST_JWK": "",
+    "LOCAL_TEST_ISSUER": "https://local.invalid",
+    "LOCAL_TEST_AUDIENCE": "local-dashboard",
+    "DASH_ORIGIN": "http://localhost:5173",
+    "RATE_LIMIT_SECRET": "",
+    "WEBAUTHN_RP_ID": "localhost",
+  },
+  "d1_databases": [
+    {
+      "binding": "CORE_DB",
+      "database_name": "local-core",
+      "database_id": "local-core",
+      "migrations_dir": "../../packages/db/migrations",
+    },
+    { "binding": "ACCESS_DB", "database_name": "local-access", "database_id": "local-access" },
+    {
+      "binding": "PUBLISHED_DB",
+      "database_name": "local-published",
+      "database_id": "local-published",
+    },
+  ],
+  "r2_buckets": [
+    { "binding": "VAULT", "bucket_name": "local-vault" },
+    { "binding": "PUBLIC_MEDIA", "bucket_name": "local-public-media" },
+  ],
+}
+
